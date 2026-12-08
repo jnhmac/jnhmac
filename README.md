@@ -1,10 +1,15 @@
-<img src="assets/banner.svg" width="100%" alt="Jonah A. AI and integration systems for revenue teams. 6 years of GTM systems in B2B, 4 as sole HubSpot owner, 5 systems shown below.">
+<img src="assets/banner.svg" width="100%" alt="Jonah A. AI and integration systems for revenue teams. 6 years of GTM systems in B2B, 4 as sole HubSpot owner, 6 systems shown below.">
 
 I build AI and integration systems for small and mid-size revenue teams: the pipelines between the website, the CRM, the ERP and the sales team. Six years running GTM systems in B2B, four of them as sole owner and admin of a HubSpot platform covering automation, CRM, integrations, and pipeline reporting.
 
 These days I don't just run the systems, I build them: Claude agents, Python ETL, REST API integrations, n8n workflows, and scheduled pipelines. The work below is the part I can show publicly.
 
 ### Things I have built
+
+**[erp-sales-mcp-server](https://github.com/jnhmac/erp-sales-mcp-server)**  
+Lets a sales team ask Claude about customers and what they buy, answered from ERP sales history since 2020 that never leaves the company's server. Claude gets 17 fixed, read-only tools instead of the data: no SQL, no file, at most 100 rows per answer. Access is layered: Microsoft 365 sign-in through Entra ID, a Sales Data group checked at sign-in and again on every request, and a Sales Cost group whose second role unlocks margin. Published through Entra Application Proxy with no inbound firewall ports. Daily figures reconcile with finance's daily sales report.
+
+<img src="assets/sales-mcp.svg" width="100%" alt="ERP sales history stays on the server; Claude calls 17 read-only tools through Entra Application Proxy. Sales Data group signs in, Sales Cost group adds margin. 139,000 invoice lines, 2,900 accounts, refreshed nightly.">
 
 <img src="assets/gtm-chain.svg" width="100%" alt="Identify with Leadfeeder, qualify with the AI agent, enrich with the enrichment pipeline, then work the lead in HubSpot.">
 
@@ -35,11 +40,11 @@ A Databricks medallion pipeline over 53 years of daily market data, roughly 99,0
 
 ### Stack
 
-Claude (Claude Code agents, MCP), OpenRouter  
+Claude (Claude Code agents, MCP servers), OpenRouter  
 Python, FastAPI, TypeScript, Next.js, Astro  
 n8n, Databricks, PySpark, Delta Lake  
 HubSpot, Google Search Console, GA4  
-Firebase, SQLite, Docker, Cloud Run, Netlify, Caddy, Cloudflare
+Firebase, SQLite, SQL Server, Microsoft Entra ID, Docker, Cloud Run, Netlify, Caddy, Cloudflare
 
 ### Elsewhere
 
